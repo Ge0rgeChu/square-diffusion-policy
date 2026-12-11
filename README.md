@@ -12,7 +12,11 @@ In robomimic's Square task, a simulated robot arm picks up a square nut and fits
 - **Behavior-cloning baseline.** The same transformer is called once with a blank input and trained with mean squared error to output the next action directly. It predicts one action per step and replans at every step.
 - **Optional action reuse.** Consecutive plans overlap by two steps. `--reuse_weight` blends the actions left over from the previous plan into the new one.
 
-The reverse-diffusion process for one action sequence is rendered in [`results/diffusion_policy_x0/reverse_diffusion_x0.mp4`](results/diffusion_policy_x0/reverse_diffusion_x0.mp4) and [`results/diffusion_policy_eps/reverse_diffusion_eps.mp4`](results/diffusion_policy_eps/reverse_diffusion_eps.mp4).
+![The x0 diffusion policy turning random noise into a smooth 10-step end-effector path](results/diffusion_policy_x0/reverse_diffusion_x0.gif)
+
+*The x0 model denoising one 10-action plan, from pure noise at step 50 to the final path at step 0. The path is drawn from the end-effector's starting point (×), and the axes rescale every frame.*
+
+Full-length videos of the reverse-diffusion process are in [`results/diffusion_policy_x0/reverse_diffusion_x0.mp4`](results/diffusion_policy_x0/reverse_diffusion_x0.mp4) and [`results/diffusion_policy_eps/reverse_diffusion_eps.mp4`](results/diffusion_policy_eps/reverse_diffusion_eps.mp4).
 
 ## Results
 
